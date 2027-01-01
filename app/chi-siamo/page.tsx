@@ -9,6 +9,7 @@ import {
   Shield,
   Users,
   Mail,
+  MessageCircle,
   Lightbulb,
   ArrowRight,
   Linkedin,
@@ -337,7 +338,7 @@ export default function ChiSiamoPage() {
             <p className="mt-4 text-muted-foreground">
               Per domande sul prodotto, sulla normativa, o per segnalare un problema.
             </p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <a
                 href="mailto:info@cultivara.it"
                 className="group flex items-center gap-4 rounded-xl border border-border/60 bg-card p-6 transition-colors hover:border-primary/30 hover:bg-primary/5"
@@ -362,6 +363,20 @@ export default function ChiSiamoPage() {
                 <div>
                   <p className="text-sm font-semibold text-foreground">LinkedIn</p>
                   <p className="mt-0.5 text-sm text-muted-foreground">Cultivara</p>
+                </div>
+              </a>
+              <a
+                href="https://wa.me/393892507236"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 rounded-xl border border-border/60 bg-card p-6 transition-colors hover:border-primary/30 hover:bg-primary/5"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 transition-colors group-hover:bg-primary/20">
+                  <MessageCircle className="h-5 w-5 text-primary" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-foreground">WhatsApp</p>
+                  <p className="mt-0.5 text-sm text-muted-foreground">+39 389 250 7236</p>
                 </div>
               </a>
             </div>
