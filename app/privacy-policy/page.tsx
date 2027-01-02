@@ -33,6 +33,8 @@ const sections = [
       "• Indirizzo email — quando ti iscrivi alla lista d'attesa o crei un account. Finalità: inviarti aggiornamenti sul lancio del servizio e comunicazioni relative all'account.",
       "• Nome (facoltativo) — quando ti iscrivi. Finalità: personalizzare le comunicazioni.",
       "• Disiscrizione dalle email promozionali — indirizzo email, data e modalità della richiesta. Finalità: non inviarti altre email promozionali.",
+      "• Conversazioni con l'assistente vocale — le tue richieste, le risposte e un breve riassunto. Nell'app le vedi solo tu, non gli altri utenti della tua azienda. Finalità: permetterti di rileggerle, cercarle e riprenderle.",
+      "• Registrazioni della tua voce — solo quando usi il microfono. Finalità: trascrivere quello che dici. Non le conserviamo sui nostri server. Senza rete restano sul tuo telefono finché non le invii o le elimini.",
       "**Dati raccolti automaticamente:**",
       "• Dati di navigazione (pagine visitate, tempo di permanenza, interazioni) tramite Google Analytics 4 (GA4) — solo previo consenso. Finalità: migliorare il prodotto e l'esperienza utente.",
       "• Dati comportamentali per retargeting tramite Meta Pixel — solo previo consenso marketing. Finalità: mostrare annunci pertinenti su piattaforme Meta.",
@@ -46,7 +48,7 @@ const sections = [
     title: "3. Base giuridica del trattamento",
     content: [
       "Il trattamento dei tuoi dati personali si fonda sulle seguenti basi giuridiche (art. 6 GDPR):",
-      "• **Esecuzione di un contratto** (art. 6.1.b): per fornire il servizio Cultivara agli utenti registrati.",
+      "• **Esecuzione di un contratto** (art. 6.1.b): per fornire il servizio Cultivara agli utenti registrati, compreso l'assistente vocale.",
       "• **Consenso** (art. 6.1.a): per l'iscrizione alla lista d'attesa, l'invio di comunicazioni di marketing e l'utilizzo di cookie analytics e marketing. Il consenso può essere revocato in qualsiasi momento.",
       "• **Legittimo interesse** (art. 6.1.f): per la sicurezza del sistema, la prevenzione di abusi e per conservare l'elenco degli indirizzi disiscritti, così da rispettare la tua scelta.",
     ],
@@ -70,6 +72,8 @@ const sections = [
       "• **Email lista d'attesa:** fino alla cancellazione dell'account o alla revoca del consenso, e comunque non oltre 24 mesi dall'ultimo contatto.",
       "• **Indirizzi disiscritti:** finché inviamo email promozionali. Conserviamo solo indirizzo, data e modalità della richiesta: se li cancellassimo, potremmo riscriverti per errore.",
       "• **Dati account:** per tutta la durata del contratto di servizio e fino a 12 mesi dopo la sua cessazione, salvo obblighi di legge.",
+      "• **Conversazioni con l'assistente vocale:** finché non le elimini dalla cronologia dell'assistente, oppure finché non viene eliminato il tuo account o l'azienda.",
+      "• **Registrazioni vocali:** solo il tempo di trascriverle.",
       "• **Dati analytics (GA4):** 14 mesi (impostazione predefinita GA4).",
       "• **Log tecnici:** 90 giorni.",
       "Trascorsi questi termini, i dati vengono eliminati o anonimizzati in modo irreversibile.",
@@ -81,10 +85,14 @@ const sections = [
     content: [
       "Non vendiamo né cediamo i tuoi dati personali a terzi per finalità di marketing. I dati possono essere comunicati ai seguenti soggetti, nella misura strettamente necessaria:",
       "• **Fornitori di servizi tecnici** (responsabili del trattamento): servizi cloud di hosting, provider email transazionale. Tutti vincolati da accordi di responsabilità del trattamento (DPA) conformi al GDPR.",
+      "• **Fornitori dell'assistente vocale** (responsabili del trattamento), solo quando lo usi:",
+      "— **Speechmatics** trascrive la tua voce, su server nell'Unione Europea. Riceve anche i nomi dei tuoi campi e prodotti, per riconoscerli meglio.",
+      "— **Anthropic** riceve il testo della conversazione e i dati della tua azienda che servono a risponderti, per esempio campi, trattamenti e magazzino. Scrive anche i riassunti.",
+      "— **ElevenLabs** riceve il testo delle risposte e lo trasforma in voce.",
       "• **Google LLC** — per Google Analytics 4 (previo consenso).",
       "• **Meta Platforms Inc.** — per Meta Pixel (previo consenso marketing).",
       "• **Autorità giudiziarie o amministrative** — quando richiesto dalla legge o da ordini dell'autorità.",
-      "Il trasferimento di dati verso paesi extra-UE (es. USA tramite Google e Meta) avviene sulla base delle Standard Contractual Clauses (SCC) approvate dalla Commissione Europea.",
+      "Il trasferimento di dati verso paesi extra-UE (es. USA tramite Google, Meta, Anthropic ed ElevenLabs) avviene sulla base delle Standard Contractual Clauses (SCC) approvate dalla Commissione Europea.",
     ],
   },
   {
@@ -125,7 +133,7 @@ const jsonLd = {
     "Informativa sul trattamento dei dati personali di Cultivara, conforme al GDPR (Reg. UE 2016/679).",
   inLanguage: "it",
   isPartOf: { "@type": "WebSite", name: "Cultivara", url: "https://cultivara.it" },
-  dateModified: "2027-01-01",
+  dateModified: "2027-01-02",
 }
 
 function renderParagraph(text: string) {
@@ -186,7 +194,7 @@ export default function PrivacyPolicyPage() {
               (GDPR) e del D.Lgs. 196/2003 (Codice Privacy) come modificato dal D.Lgs. 101/2018.
             </p>
             <div className="mt-6 flex flex-wrap gap-4 text-sm text-muted-foreground">
-              <span>Ultimo aggiornamento: 1 gennaio 2027</span>
+              <span>Ultimo aggiornamento: 2 gennaio 2027</span>
               <span>•</span>
               <Link
                 href="/termini-di-servizio"
